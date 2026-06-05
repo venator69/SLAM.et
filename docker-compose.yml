@@ -1,0 +1,19 @@
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${DOCKER_IMAGE:-slam-dev:jazzy}
+    container_name: slam-dev-jazzy
+    network_mode: host
+    privileged: false
+    volumes:
+      - ${DEV_DIR:-/home/slamet/Desktop/dev}:/workspace/dev
+      - ${TUM_DATASETS:-/media/slamet/EpsteinFile/TUM-Datasets}:/data/tum:ro
+    environment:
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+    stdin_open: true
+    tty: true
+    working_dir: /workspace/dev/ORB_SLAM3
+    command: bash
